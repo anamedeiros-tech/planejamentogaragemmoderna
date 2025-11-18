@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G30 | Painel de Comando - Garagem Moderna</title>
+    <style>
+        :root {
+            --primary-color: #D32F2F; /* Vermelho G30 */
+            --secondary-color: #1F1F1F; /* Preto Fundo */
+            --card-bg: #FFFFFF;
+            --text-main: #333333;
+            --text-light: #757575;
+            --bg-color: #F4F6F8;
+            --success: #2E7D32;
+            --warning: #ED6C02;
+            --alert: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header .tag {
+            background: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* KPI Section (Placar) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .kpi-value {
+            font-size: 1.5rem; /* Adjusted for text */
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+
+        .kpi-sub {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: var(--warning);
+            font-weight: 500;
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sections */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-left: 10px;
+        }
+
+        .icon-box {
+            width: 35px;
+            height: 35px;
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Task Lists */
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            margin-top: 4px;
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .task-content strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .task-content p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: #ffebee;
+            border-left: 5px solid #c62828;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            color: #b71c1c;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .badge-urgent {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+        
+        .badge-blue {
+             background-color: #E3F2FD; 
+             color: #0277bd;
+             padding: 2px 8px;
+             border-radius: 4px;
+             font-size: 0.7rem;
+             font-weight: bold;
+             margin-left: 8px;
+             text-transform: uppercase;
+        }
+
+        /* Calendar Item */
+        .calendar-item {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+        .cal-date { font-weight: bold; color: var(--primary-color); font-size: 0.85rem; }
+        .cal-event { font-weight: 600; font-size: 0.95rem; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <h1>GARAGEM MODERNA</h1>
+        </div>
+        <div class="tag">Plano de Resgate & Aceleração</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- KPI Section (Placar) -->
+        <div class="kpi-grid">
+            <div class="kpi-card" style="border-bottom-color: var(--alert);">
+                <div class="kpi-title">Status da Implementação</div>
+                <div class="kpi-value" style="color: var(--alert);">Lenta / Travada</div>
+                <div class="kpi-sub">Ação: Treinamento Intensivo</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Tráfego Pago</div>
+                <div class="kpi-value">Dia 24</div>
+                <div class="kpi-sub">Reunião Individual com Wirley</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">Próxima Reunião Equipe</div>
+                <div class="kpi-value">Dia 25</div>
+                <div class="kpi-sub">09:30h (Terça-feira)</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            
+            <!-- Left Column: Action Plan -->
+            <div class="left-col">
+                
+                <!-- Comercial & Treinamento -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="icon-box">C</div>
+                        <h2>Comercial: Destravar a Equipe</h2>
+                    </div>
+                    
+                    <div class="alert-box">
+                        <div class="alert-title">🚨 ESTRATÉGIA DE CHOQUE (Treinamento)</div>
+                        <p style="font-size: 0.9rem; color: #333;">
+                            Como a adesão está baixa, a estratégia é <strong>assistir às aulas juntos em grupo</strong>. Reservar horário na agenda para todos verem a trilha de pré-atendimento e vendas na TV da sala.
+                        </p>
+                    </div>
+
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Revisão da Black Friday</strong>
+                                <span class="badge-urgent">Urgente</span>
+                                <p>Analisar com o gerente David: Quantos leads chegaram? Quantos foram contatados? Fazer o resgate ativo.</p>
+                            </div>
+                        </li>
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Uso do Gideão (IA)</strong>
+                                <span class="badge-blue">Aguardando AWS</span>
+                                <p>Assim que normalizar: usar para estudar carros parados (ex: Renegade) e criar scripts de vendas.</p>
+                            </div>
+                        </li>
+                         <li class="task-item">
+                            <input type="checkbox" class="task-checkbox" checked>
+                            <div class="task-content">
+                                <strong style="text-decoration: line-through; opacity: 0.5;">Relatório de Vendas</strong>
+                                <span class="badge-blue" style="background-color: #E8F5E9; color: #2E7D32;">Enviado</span>
+                                <p style="text-decoration: line-through; opacity: 0.5;">Enviar para a Carol (Wirley vai analisar na segunda-feira).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Marketing -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="icon-box">M</div>
+                        <h2>Marketing: Posicionamento & Prova Social</h2>
+                    </div>
+
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Otimização do Perfil (SEO Local)</strong>
+                                <p>Adicionar <strong>"Serra - ES"</strong> no nome do perfil do Instagram (após "seminovos") para ser achado na busca.</p>
+                            </div>
+                        </li>
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Vídeo de Prova Social</strong>
+                                <p>Gravar vídeo com a cliente Milena (que indicou a loja). Foco na satisfação para usar no tráfego.</p>
+                            </div>
+                        </li>
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Conteúdo de Alto Valor</strong>
+                                <p>Começar a gravar: 1. Test Drive Online | 2. Dicas de Manutenção. (Referência: @cardosoveiculos, @movcar).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Routine & Admin -->
+            <div class="right-col">
+                
+                <div class="section-card" style="background-color: #FFF8E1; border: 1px solid #FFE0B2;">
+                    <div class="section-header" style="border-bottom-color: #FFE0B2;">
+                        <div class="icon-box" style="background: #FFF3E0; color: #F57C00;">📅</div>
+                        <h2 style="color: #E65100;">Agenda Crítica</h2>
+                    </div>
+                    
+                    <div class="calendar-item">
+                        <div class="cal-date">Dia 24 (Segunda)</div>
+                        <div class="cal-event">Reunião de Tráfego (Individual)</div>
+                        <small>Com Wirley e Gerenciador Aberto. *Assistir aula "Tráfego do Zero" antes.</small>
+                    </div>
+                    
+                    <div class="calendar-item">
+                        <div class="cal-date">Dia 25 (Terça) - 09:30h</div>
+                        <div class="cal-event">Reunião de Alinhamento G30</div>
+                        <small>Com Carol e toda a equipe. Pauta: Resgate e Prova Social.</small>
+                    </div>
+
+                    <div class="calendar-item">
+                        <div class="cal-date">Dia 26 (Quarta)</div>
+                        <div class="cal-event">Imersão com Guga</div>
+                        <small>Foco: Donos e Gerentes.</small>
+                    </div>
+                    
+                    <div class="calendar-item">
+                        <div class="cal-date">Dia 27 (Quinta)</div>
+                        <div class="cal-event">Vendedor Turbo (Jefferson Gomes)</div>
+                        <small>Obrigatório para vendedores.</small>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="icon-box">A</div>
+                        <h2>Admin & Pendências</h2>
+                    </div>
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Cadastros Pendentes</strong>
+                                <p>Cadastrar <strong>Bob</strong> (Vendas) e <strong>Rosana</strong> (Mkt/Sobrinha) assim que o sistema normalizar.</p>
+                            </div>
+                        </li>
+                        <li class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <strong>Assistir Aula "Tráfego do Zero"</strong>
+                                <p>Preparação para a reunião do dia 24.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 G30 Educação Automotiva | Plano de Ação Personalizado</p>
+            <p style="margin-top: 5px; font-size: 0.75rem;">CS: Acompanhamento Mensal</p>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const content = this.nextElementSibling;
+                if(this.checked) {
+                    content.style.opacity = '0.5';
+                    content.style.textDecoration = 'line-through';
+                } else {
+                    content.style.opacity = '1';
+                    content.style.textDecoration = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
